@@ -30,11 +30,13 @@ CLEAR = [(~b) & FULL for b in PLACE]
 
 
 def main():
+    inp_dir = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR') or '/output'
     inp = None
-    if os.path.isdir('/input'):
-        fs = os.listdir('/input')
+    if os.path.isdir(inp_dir):
+        fs = os.listdir(inp_dir)
         if fs:
-            inp = os.path.join('/input', fs[0])
+            inp = os.path.join(inp_dir, fs[0])
     if inp is None:
         inp = sys.argv[1]
     with open(inp, 'rb') as f:
@@ -50,9 +52,9 @@ def main():
             cache[p] = r
         out.append(r)
     res = '\n'.join(out) + '\n'
-    if os.path.isdir('/output'):
-        fs = os.listdir('/output')
-        p = os.path.join('/output', fs[0] if fs else 'out')
+    if os.path.isdir(out_dir):
+        fs = os.listdir(out_dir)
+        p = os.path.join(out_dir, fs[0] if fs else 'out')
     else:
         p = sys.argv[2]
     with open(p, 'w') as f:
