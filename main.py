@@ -53,8 +53,12 @@ def main():
         out.append(r)
     res = '\n'.join(out) + '\n'
     if os.path.isdir(out_dir):
-        fs = os.listdir(out_dir)
-        p = os.path.join(out_dir, fs[0] if fs else 'out')
+        name = os.path.basename(inp)
+        if not name.endswith('.in'):
+            name = 'out'
+        else:
+            name = name[:-3] + '.out'
+        p = os.path.join(out_dir, name)
     else:
         p = sys.argv[2]
     with open(p, 'w') as f:
